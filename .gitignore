@@ -1,0 +1,14 @@
+# Ignora tudo por padrão (tokens, credenciais, histórico de sessões, cache e logs)
+*
+
+# Libera o próprio .gitignore, documentação e regras globais
+!.gitignore
+!README.md
+
+# Libera apenas as pastas desejadas
+!skills/
+!skills/**
+!agents/
+!agents/**
+!commands/
+!commands/**
