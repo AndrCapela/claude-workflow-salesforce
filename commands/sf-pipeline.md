@@ -19,19 +19,19 @@ Siga rigorosamente as 5 fases abaixo em sequência:
 - Assim que o usuário aprovar, avance para a Fase 3.
 
 ### FASE 3: Desenvolvedor Salesforce
-- Acione o subagente `sf-dev` para implementar tudo o que foi definido em `specs/02-arquitetura.md`.
+- Acione o subagente `sf-dev` para implementar tudo o que foi definido em `specs/02-arquitetura.md`, respeitando os contratos e padrões já documentados em `docs/` (se houver).
 - Não pare após o término — avance imediatamente para a Fase 4.
 
 ### FASE 4: QA / Code Reviewer (com Auto-Correção)
 - Acione o subagente `sf-qa` para auditar o código, rodar análises estáticas/testes e gerar `specs/03-qa-report.md`.
 - **Loop de Correção:** Se o veredito em `specs/03-qa-report.md` for **REPROVADO** por apontamentos críticos, acione o `sf-dev` passando o relatório de QA para corrigir os problemas e rode o `sf-qa` novamente (limite máximo de 2 ciclos de correção).
-- Se continuar reprovado após 2 ciclos, **PARE** e apresente os bloqueios ao usuário sem avançar para a Fase 5.
+- Se continuar **REPROVADO** após os 2 ciclos, **PARE a execução** e apresente os bloqueios ao usuário sem avançar para a Fase 5.
 - Ao obter **APROVADO**, avance imediatamente para a Fase 5.
 
 ### FASE 5: Documentação Viva (`docs/`)
-- Acione o subagente `sf-docs` para atualizar os arquivos existentes em `docs/` (ou criar os novos conforme a estrutura padrão SFDX) com base no código final aprovado.
+- Acione o subagente `sf-docs` para atualizar a documentação existente em `docs/` (ou criar novos arquivos seguindo a estrutura padrão SFDX) com base no código final aprovado (*as-built*).
 - Ao concluir, apresente o resumo final da entrega:
   1. Arquivos criados/modificados em `force-app/`.
-  2. Resultado da verificação de QA (o que foi executado e o que ficou pendente).
+  2. Resultado das validações de QA (e o que não pôde ser executado).
   3. Arquivos criados/atualizados em `docs/`.
-  4. Checklist de deploy e passos manuais (pré/pós-deploy).
+  4. Instruções de deploy e passos manuais (pré/pós-deploy).
